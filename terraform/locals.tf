@@ -12,8 +12,7 @@ locals {
   }
 
   lambda_variables = {
-    APP_NAME           = var.app_name
-    DYNAMODB_KMS_ALIAS = aws_kms_alias.dynamodb.name
+    APP_NAME = var.app_name
 
     # Raw ingested game rows, one per source game. Kept separate from EVENTS so
     # detectors can be re-run without re-hitting any upstream source.

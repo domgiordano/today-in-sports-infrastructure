@@ -84,20 +84,6 @@ data "aws_iam_policy_document" "github_actions_frontend" {
     ]
     resources = [aws_cloudfront_distribution.site.arn]
   }
-
-  # The site bucket is KMS-encrypted, so writing an object needs the key as well
-  # as the bucket -- s3:PutObject alone fails with AccessDenied on
-  # kms:GenerateDataKey.
-  statement {
-    sid    = "UseWebAppKey"
-    effect = "Allow"
-    actions = [
-      "kms:Decrypt",
-      "kms:Encrypt",
-      "kms:GenerateDataKey",
-    ]
-    resources = [aws_kms_alias.web_app.target_key_arn]
-  }
 }
 
 resource "aws_iam_role_policy" "github_actions_frontend" {

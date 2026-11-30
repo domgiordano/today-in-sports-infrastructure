@@ -44,8 +44,7 @@ resource "aws_s3_bucket_versioning" "site" {
 # Granting CloudFront decrypt would work, but it is the wrong trade: this bucket
 # holds a public website. Encrypting assets that are served to anyone with a
 # customer-managed key buys no confidentiality and adds a KMS request charge to
-# every origin fetch. The CMK is kept where it earns its place — the DynamoDB
-# tables and the raw source archive.
+# every origin fetch.
 resource "aws_s3_bucket_server_side_encryption_configuration" "site" {
   bucket = aws_s3_bucket.site.id
   rule {
