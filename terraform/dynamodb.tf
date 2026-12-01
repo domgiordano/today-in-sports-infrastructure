@@ -23,8 +23,7 @@ resource "aws_dynamodb_table" "games" {
   range_key                   = "gameDateId"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -63,8 +62,7 @@ resource "aws_dynamodb_table" "events" {
   range_key                   = "yearEventId"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -129,8 +127,7 @@ resource "aws_dynamodb_table" "questions" {
   hash_key                    = "questionId"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -193,8 +190,7 @@ resource "aws_dynamodb_table" "quizzes" {
   hash_key                    = "quizDate"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -238,8 +234,7 @@ resource "aws_dynamodb_table" "source_runs" {
   hash_key                    = "runId"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -274,8 +269,7 @@ resource "aws_dynamodb_table" "plays" {
   hash_key                    = "playId"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -335,8 +329,7 @@ resource "aws_dynamodb_table" "request_log" {
   range_key                   = "loggedAt"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   # Deliberately off. This table is disposable instrumentation with a TTL, and
@@ -384,8 +377,7 @@ resource "aws_dynamodb_table" "users" {
   hash_key                    = "userId"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -424,8 +416,7 @@ resource "aws_dynamodb_table" "groups" {
   hash_key                    = "groupId"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -467,8 +458,7 @@ resource "aws_dynamodb_table" "announcements" {
   hash_key                    = "announcementId"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -505,8 +495,7 @@ resource "aws_dynamodb_table" "stats" {
   range_key                   = "period"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   # Derived data. It can be rebuilt from the plays table by rerunning the job,
@@ -555,8 +544,7 @@ resource "aws_dynamodb_table" "reactions" {
   range_key                   = "reactorId"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -621,8 +609,7 @@ resource "aws_dynamodb_table" "usernames" {
   hash_key                    = "username"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -677,8 +664,7 @@ resource "aws_dynamodb_table" "comments" {
   range_key                   = "postedAtId"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -727,8 +713,7 @@ resource "aws_dynamodb_table" "notifications" {
   range_key                   = "createdAtId"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
@@ -775,8 +760,7 @@ resource "aws_dynamodb_table" "friends" {
   range_key                   = "friendId"
 
   server_side_encryption {
-    enabled     = true
-    kms_key_arn = aws_kms_alias.dynamodb.target_key_arn
+    enabled = false
   }
 
   point_in_time_recovery {
